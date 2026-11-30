@@ -233,7 +233,7 @@ public class GsubWorkerForGujarati implements GsubWorker
 
     private List<Integer> getBeforeHalfGlyphIds()
     {
-        return List.of(getGlyphId(BEFORE_HALF_CHAR));
+        return java.util.Arrays.asList(getGlyphId(BEFORE_HALF_CHAR));
     }
 
     private List<Integer> getRephGlyphIds()

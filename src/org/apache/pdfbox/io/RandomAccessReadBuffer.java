@@ -394,7 +394,7 @@ public class RandomAccessReadBuffer implements RandomAccessRead
     public static RandomAccessReadBuffer createBufferFromStream(InputStream inputStream) throws IOException
     {
         RandomAccessReadBuffer randomAccessRead = null;
-        try (inputStream)
+        try (InputStream closeMe = inputStream)
         {
             randomAccessRead = new RandomAccessReadBuffer(inputStream);
         }

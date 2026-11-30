@@ -27,6 +27,7 @@ import static java.lang.invoke.MethodHandles.lookup;
 import static java.lang.invoke.MethodType.methodType;
 import static java.util.Objects.nonNull;
 
+import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
@@ -114,12 +115,12 @@ public final class IOUtils
      * @param in the input stream to read from.
      * @return the byte array
      * @throws IOException if an I/O error occurs
-     * @deprecated use {@link InputStream#readAllBytes()} instead
      */
-    @Deprecated(since="4.0.0", forRemoval=true)
     public static byte[] toByteArray(InputStream in) throws IOException
     {
-        return in.readAllBytes();
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        copy(in, baos);
+        return baos.toByteArray();
     }
 
     /**
@@ -128,12 +129,18 @@ public final class IOUtils
      * @param output the output stream
      * @return the number of bytes that have been copied
      * @throws IOException if an I/O error occurs
-     * @deprecated use {@link InputStream#transferTo(OutputStream)} instead
      */
-    @Deprecated(since="4.0.0", forRemoval=true)
     public static long copy(InputStream input, OutputStream output) throws IOException
     {
-        return input.transferTo(output);
+        byte[] buffer = new byte[8192];
+        long count = 0;
+        int n;
+        while ((n = input.read(buffer)) != -1)
+        {
+            output.write(buffer, 0, n);
+            count += n;
+        }
+        return count;
     }
 
     /**
@@ -144,12 +151,42 @@ public final class IOUtils
      * @param buffer the buffer to fill
      * @return the number of bytes written to the buffer
      * @throws IOException if an I/O error occurs
-     * @deprecated use {@link InputStream#readNBytes(byte[], int, int)} or {@link InputStream#readNBytes(int)} instead
      */
-    @Deprecated(since="4.0.0", forRemoval=true)
     public static long populateBuffer(InputStream in, byte[] buffer) throws IOException
     {
-        return in.readNBytes(buffer, 0, buffer.length);
+        return readNBytes(in, buffer, 0, buffer.length);
+    }
+
+    /**
+     * Java 8 equivalent of {@code InputStream.readNBytes(byte[], int, int)}: reads until
+     * {@code len} bytes are read or the end of the stream is reached.
+     * @return the number of bytes read, 0 at end of stream
+     * @throws IOException if an I/O error occurs
+     */
+    public static int readNBytes(InputStream in, byte[] b, int off, int len) throws IOException
+    {
+        int total = 0;
+        while (total < len)
+        {
+            int n = in.read(b, off + total, len - total);
+            if (n < 0)
+            {
+                break;
+            }
+            total += n;
+        }
+        return total;
+    }
+
+    /**
+     * Java 8 equivalent of {@code InputStream.readNBytes(int)}.
+     * @throws IOException if an I/O error occurs
+     */
+    public static byte[] readNBytes(InputStream in, int len) throws IOException
+    {
+        byte[] buf = new byte[len];
+        int n = readNBytes(in, buf, 0, len);
+        return n == len ? buf : java.util.Arrays.copyOf(buf, n);
     }
 
     /**
@@ -522,7 +559,7 @@ public final class IOUtils
 
             UserPrincipal owner = aclView.getOwner();
 
-            Set<AclEntryPermission> aclPermissions = new HashSet<>(Set.of(
+            Set<AclEntryPermission> aclPermissions = new HashSet<>(java.util.Arrays.asList(
                 AclEntryPermission.READ_DATA,
                 AclEntryPermission.WRITE_DATA,
                 AclEntryPermission.APPEND_DATA,

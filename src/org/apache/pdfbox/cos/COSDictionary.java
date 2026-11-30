@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.cos;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -1383,7 +1384,7 @@ public class COSDictionary extends COSBase implements COSUpdateInfo
             {
                 try (InputStream stream = ((COSStream) base).createRawInputStream())
                 {
-                    byte[] b = stream.readAllBytes();
+                    byte[] b = IOUtils.toByteArray(stream);
                     sb.append("COSStream{").append(Arrays.hashCode(b)).append("}");
                 }
             }

@@ -18,7 +18,8 @@ package org.apache.pdfbox.cos;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.lang.ref.Cleaner;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -38,7 +39,19 @@ public final class COSName extends COSBase implements Comparable<COSName>
     // using ConcurrentHashMap because this can be accessed by multiple threads
     private static final Map<ByteBuffer, WeakReference<COSName>> NAME_MAP = //
             new ConcurrentHashMap<>(8192);
-    private static final Cleaner CLEANER = Cleaner.create();
+    // Java 8 replacement for java.lang.ref.Cleaner: cleared names are purged from NAME_MAP
+    private static final ReferenceQueue<COSName> CLEARED_NAMES = new ReferenceQueue<>();
+
+    private static final class NameRef extends WeakReference<COSName>
+    {
+        private final ByteBuffer key;
+
+        NameRef(COSName name, ByteBuffer key)
+        {
+            super(name, CLEARED_NAMES);
+            this.key = key;
+        }
+    }
 
     //
     // IMPORTANT: this list is *alphabetized* and does not need any JavaDoc
@@ -736,8 +749,12 @@ public final class COSName extends COSBase implements Comparable<COSName>
 
                     name = new COSName(storedBytes);
 
-                    CLEANER.register(name, () -> NAME_MAP.remove(storedKey));
-                    NAME_MAP.put(storedKey, new WeakReference<>(name));
+                    Reference<? extends COSName> cleared;
+                    while ((cleared = CLEARED_NAMES.poll()) != null)
+                    {
+                        NAME_MAP.remove(((NameRef) cleared).key, cleared);
+                    }
+                    NAME_MAP.put(storedKey, new NameRef(name, storedKey));
                 }
             }
         }
@@ -821,7 +838,17 @@ public final class COSName extends COSBase implements Comparable<COSName>
     @Override
     public int compareTo(COSName other)
     {
-        return Arrays.compare(nameBytes, other.nameBytes);
+        byte[] a = nameBytes;
+        byte[] b = other.nameBytes;
+        int len = Math.min(a.length, b.length);
+        for (int i = 0; i < len; i++)
+        {
+            if (a[i] != b[i])
+            {
+                return Byte.compare(a[i], b[i]);
+            }
+        }
+        return a.length - b.length;
     }
 
     /**

@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.pdmodel.interactive.form;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -111,7 +112,7 @@ public final class PDXFAResource implements COSObjectable
     {
         try (final InputStream is = stream.createInputStream())
         {
-            return is.readAllBytes();
+            return IOUtils.toByteArray(is);
         }
     }
     

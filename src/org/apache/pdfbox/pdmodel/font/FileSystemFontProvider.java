@@ -413,7 +413,7 @@ final class FileSystemFontProvider extends FontProvider
         {
             File file = getDiskCacheFile();
 
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, StandardCharsets.UTF_8)))
+            try (BufferedWriter writer = new BufferedWriter(new java.io.OutputStreamWriter(new java.io.FileOutputStream(file), StandardCharsets.UTF_8)))
             {
                 for (FSFontInfo fontInfo : fontInfoList)
                 {
@@ -515,7 +515,7 @@ final class FileSystemFontProvider extends FontProvider
 
         if (fileExists)
         {
-            try (BufferedReader reader = new BufferedReader(new FileReader(diskCacheFile, StandardCharsets.UTF_8)))
+            try (BufferedReader reader = new BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(diskCacheFile), StandardCharsets.UTF_8)))
             {
                 // consequent lines usually share the same font file (e.g. "Courier", "Courier-Bold", "Courier-Oblique").
                 // unused if SKIP_CHECKSUMS
@@ -849,7 +849,7 @@ final class FileSystemFontProvider extends FontProvider
     {
         CRC32 crc = new CRC32();
 
-        try (is)
+        try (InputStream closeMe = is)
         {
             byte[] buffer = new byte[4096];
             int readBytes;

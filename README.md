@@ -27,7 +27,7 @@ A Java SDK for PDF digital signing. Supports two modes:
 ## Prerequisites
 
 **For all modes:**
-- Java 11 or higher
+- Java 8 or higher
 - All dependency JARs from the `lib/` folder (see [Dependencies](#dependencies))
 
 **Additional requirements for eMudhra Gateway mode:**
@@ -145,7 +145,7 @@ See the [full Quick Start guide](documentation/QUICK_START.md) for all signing f
 
 ## Building from Source
 
-This is an Apache Ant project targeting Java 11.
+This is an Apache Ant project targeting Java 8.
 
 ```bash
 # Clean and build the JAR
@@ -158,7 +158,7 @@ ant compile
 ant clean
 ```
 
-Output JAR: `dist/eSignASPLibrary5_13.jar`
+Output JAR: `dist/eSignASPLibrary5_14.jar`
 
 ## Dependencies
 
@@ -175,6 +175,7 @@ The SDK requires the following libraries (included in `lib/`):
 | [Stax2 API](https://github.com/FasterXML/stax2-api) | 4.2.1 | [BSD 2-Clause](https://opensource.org/licenses/BSD-2-Clause) |
 | [SLF4J](https://www.slf4j.org/) | 1.7.32 | [MIT](https://opensource.org/licenses/MIT) |
 | [W3C SVG DOM](https://www.w3.org/Graphics/SVG/) | 1.1.0 | [W3C License](https://www.w3.org/Consortium/Legal/2015/copyright-software-and-document) |
+| [XML Commons External](https://xerces.apache.org/xml-commons/) (xml-apis-ext) | 1.3.04 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 
 The SDK also embeds the following libraries as vendored source:
 

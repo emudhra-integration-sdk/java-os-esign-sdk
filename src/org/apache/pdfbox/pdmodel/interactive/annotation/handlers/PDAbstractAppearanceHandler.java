@@ -433,36 +433,36 @@ public abstract class PDAbstractAppearanceHandler implements PDAppearanceHandler
 
     private static Set<String> createShortStyles()
     {
-        return Set.of(
+        return new java.util.HashSet<>(java.util.Arrays.asList(
             PDAnnotationLine.LE_OPEN_ARROW,
             PDAnnotationLine.LE_CLOSED_ARROW,
             PDAnnotationLine.LE_SQUARE,
             PDAnnotationLine.LE_CIRCLE,
             PDAnnotationLine.LE_DIAMOND
-        );
+        ));
     }
 
     private static Set<String> createInteriorColorStyles()
     {
-        return Set.of(
+        return new java.util.HashSet<>(java.util.Arrays.asList(
             PDAnnotationLine.LE_CLOSED_ARROW,
             PDAnnotationLine.LE_CIRCLE,
             PDAnnotationLine.LE_DIAMOND,
             PDAnnotationLine.LE_R_CLOSED_ARROW,
             PDAnnotationLine.LE_SQUARE
-        );
+        ));
     }
 
     private static Set<String> createAngledStyles()
     {
-        return Set.of(
+        return new java.util.HashSet<>(java.util.Arrays.asList(
             PDAnnotationLine.LE_CLOSED_ARROW,
             PDAnnotationLine.LE_OPEN_ARROW,
             PDAnnotationLine.LE_R_CLOSED_ARROW,
             PDAnnotationLine.LE_R_OPEN_ARROW,
             PDAnnotationLine.LE_BUTT,
             PDAnnotationLine.LE_SLASH
-        );
+        ));
     }
 
     /**

@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.pdfwriter;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -864,7 +865,7 @@ public class COSWriter implements ICOSVisitor
         // write existing PDF
         try (InputStream input = new RandomAccessInputStream(incrementalInput))
         {
-            input.transferTo(incrementalOutput);
+            IOUtils.copy(input, incrementalOutput);
             // write the actual incremental update
             incrementalOutput.write(((ByteArrayOutputStream) output).toByteArray());
         }
@@ -988,7 +989,7 @@ public class COSWriter implements ICOSVisitor
 
         // write the data to the incremental output stream
         InputStream input = new RandomAccessInputStream(incrementalInput);
-        input.transferTo(incrementalOutput);
+        IOUtils.copy(input, incrementalOutput);
         incrementalOutput.write(incrementPart);
 
         // prevent further use
@@ -1065,7 +1066,7 @@ public class COSWriter implements ICOSVisitor
             list.add(last - count + 1);
             list.add(count);
         }
-        return list.toArray(Long[]::new);
+        return list.toArray(new Long[0]);
     }
     
     /**
@@ -1419,7 +1420,7 @@ public class COSWriter implements ICOSVisitor
             if (obj.hasData())
             {
                 input = obj.createRawInputStream();
-                input.transferTo(getStandardOutput());
+                IOUtils.copy(input, getStandardOutput());
             }
             getStandardOutput().writeCRLF();
             getStandardOutput().write(ENDSTREAM);

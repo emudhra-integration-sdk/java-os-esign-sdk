@@ -17,6 +17,7 @@
 
 package org.apache.pdfbox.pdmodel.encryption;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -375,7 +376,7 @@ public abstract class SecurityHandler<T_POLICY extends ProtectionPolicy>
 
         try (CipherInputStream cis = new CipherInputStream(data, cipher))
         {
-            cis.transferTo(output);
+            IOUtils.copy(cis, output);
         }
         catch (IOException exception)
         {
@@ -405,7 +406,7 @@ public abstract class SecurityHandler<T_POLICY extends ProtectionPolicy>
         if (decrypt)
         {
             // read IV from stream
-            int ivSize = data.readNBytes(iv, 0, iv.length);
+            int ivSize = IOUtils.readNBytes(data, iv, 0, iv.length);
             if (ivSize == 0)
             {
                 return false;
@@ -550,7 +551,7 @@ public abstract class SecurityHandler<T_POLICY extends ProtectionPolicy>
             try (InputStream is = stream.createRawInputStream())
             {
                 int nBytes = 10;
-                buf = is.readNBytes(nBytes);
+                buf = IOUtils.readNBytes(is, nBytes);
                 int isResult = buf.length;
 
                 if (buf.length != nBytes)
@@ -603,7 +604,7 @@ public abstract class SecurityHandler<T_POLICY extends ProtectionPolicy>
         byte[] rawData;
         try (InputStream in = stream.createRawInputStream())
         {
-            rawData = in.readAllBytes();
+            rawData = IOUtils.toByteArray(in);
         }
         ByteArrayInputStream encryptedStream = new ByteArrayInputStream(rawData);
         try (OutputStream output = stream.createRawOutputStream())

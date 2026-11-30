@@ -85,7 +85,8 @@ public class GlyphSubstitutionTable extends TTFTable
      * <p>
      * Note: the ' '-character is not matched!
      */
-    private static final Predicate<String> IS_4_CHAR_WORD = Pattern.compile("\\w{4}").asMatchPredicate();
+    private static final Pattern IS_4_CHAR_WORD_PATTERN = Pattern.compile("\\w{4}");
+    private static final Predicate<String> IS_4_CHAR_WORD = s -> IS_4_CHAR_WORD_PATTERN.matcher(s).matches();
 
     GlyphSubstitutionTable()
     {

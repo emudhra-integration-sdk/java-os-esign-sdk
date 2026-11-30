@@ -71,8 +71,8 @@ Use `prepareDocuments()` and `appendSignatures()` to decouple PDF processing fro
 
 ## Prerequisites
 
-- **Java 11** or higher
-- **eSignASPLibrary5_13.jar** (the SDK JAR from `dist/`)
+- **Java 8** or higher
+- **eSignASPLibrary5_14.jar** (the SDK JAR from `dist/`)
 - **All dependency JARs** from the `lib/` folder:
   - batik-all-1.17.jar
   - commons-io-2.14.0.jar
@@ -84,6 +84,7 @@ Use `prepareDocuments()` and `appendSignatures()` to decouple PDF processing fro
   - slf4j-simple-1.7.32.jar
   - org.w3c.dom.svg-1.1.0.jar
   - xmlgraphics-commons-2.9.jar
+  - xml-apis-ext-1.3.04.jar
 - **PFX certificate file** (.pfx) provided by eMudhra for XML signing
 - **ASP ID** (Application Service Provider ID) from eMudhra
 - **eSign URLs** (v1 and v2 gateway endpoints) from eMudhra
@@ -717,7 +718,7 @@ ContentSearch cs = new ContentSearch();
 cs.setSearchText("Signature of Applicant");
 cs.setHeight(60);   // signature box height
 cs.setWidth(120);    // signature box width
-cs.setOffset("10,5"); // x,y offset from found text
+cs.setOffset("10|5"); // x|y offset from found text (separated by a pipe)
 cs.setPosition(ContentSearch.Position.OBR); // Outer Bottom Right of found text
 
 eSignInput input = eSignInputBuilder.init()
@@ -2109,7 +2110,7 @@ new eSign(ASPID, url, urlV2, pfx, pass, alias, false, "", 0, 0,
 
 ## Building from Source
 
-This is an Apache Ant project targeting Java 11.
+This is an Apache Ant project targeting Java 8.
 
 ```bash
 # Clean and build the JAR
@@ -2122,6 +2123,6 @@ ant compile
 ant clean
 ```
 
-Output JAR: `dist/eSignASPLibrary5_13.jar`
+Output JAR: `dist/eSignASPLibrary5_14.jar`
 
 The compiled JAR and all dependency JARs in `lib/` must be on your classpath.

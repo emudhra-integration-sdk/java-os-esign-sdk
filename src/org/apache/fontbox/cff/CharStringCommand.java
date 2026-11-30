@@ -91,7 +91,7 @@ public enum CharStringCommand
     static
     {
         CharStringCommand[] values = CharStringCommand.values();
-        int max = Arrays.stream(values).mapToInt(CharStringCommand::getValue).max().orElseThrow();
+        int max = Arrays.stream(values).mapToInt(CharStringCommand::getValue).max().getAsInt();
         COMMANDS_BY_VALUE = new CharStringCommand[max + 1];
         Arrays.stream(values).forEach(c -> COMMANDS_BY_VALUE[c.getValue()] = c);
     }

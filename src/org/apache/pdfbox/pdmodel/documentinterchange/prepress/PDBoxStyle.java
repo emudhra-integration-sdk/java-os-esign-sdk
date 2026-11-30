@@ -87,7 +87,7 @@ public class PDBoxStyle implements COSObjectable
         COSArray colorValues = dictionary.getCOSArray(COSName.C);
         if( colorValues == null )
         {
-            colorValues = new COSArray(List.of(
+            colorValues = new COSArray(java.util.Arrays.asList(
                 COSInteger.ZERO,
                 COSInteger.ZERO,
                 COSInteger.ZERO
@@ -169,7 +169,7 @@ public class PDBoxStyle implements COSObjectable
         COSArray d = dictionary.getCOSArray(COSName.D);
         if( d == null )
         {
-            d = new COSArray(List.of(COSInteger.THREE));
+            d = new COSArray(java.util.Arrays.asList(COSInteger.THREE));
             dictionary.setItem(COSName.D, d);
         }
         COSArray lineArray = new COSArray(Arrays.asList(d));

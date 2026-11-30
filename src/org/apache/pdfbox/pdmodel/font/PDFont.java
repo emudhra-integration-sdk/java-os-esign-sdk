@@ -350,7 +350,7 @@ public abstract class PDFont implements COSObjectable, PDFontLike
 
             // multi-byte encoding with 1 to 4 bytes
             byte[] bytes = encode(codePoint);
-            out.writeBytes(bytes);
+            out.write(bytes, 0, bytes.length);
 
             offset += Character.charCount(codePoint);
         }

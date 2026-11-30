@@ -811,7 +811,7 @@ public class TrueTypeFont implements FontBoxFont, Closeable
     public List<Number> getFontMatrix() throws IOException
     {
         float scale = 1000f / getUnitsPerEm();
-        return List.of(0.001f * scale, 0, 0, 0.001f * scale, 0, 0);
+        return java.util.Arrays.asList(0.001f * scale, 0, 0, 0.001f * scale, 0, 0);
     }
 
     /**

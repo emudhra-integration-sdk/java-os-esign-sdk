@@ -63,7 +63,7 @@ public class TTFParser
     public TrueTypeFont parse(RandomAccessRead randomAccessRead) throws IOException
     {
         RandomAccessReadDataStream dataStream = new RandomAccessReadDataStream(randomAccessRead);
-        try (randomAccessRead)
+        try (RandomAccessRead closeMe = randomAccessRead)
         {
             return parse(dataStream);
         }
@@ -86,7 +86,7 @@ public class TTFParser
     {
         this.isEmbedded = true;
         RandomAccessReadDataStream dataStream = new RandomAccessReadDataStream(inputStream);
-        try (inputStream)
+        try (InputStream closeMe = inputStream)
         {
             return parse(dataStream);
         }

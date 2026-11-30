@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.filter;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -34,7 +35,7 @@ final class ASCII85Filter extends Filter
     {
         try (ASCII85InputStream is = new ASCII85InputStream(encoded))
         {
-            is.transferTo(decoded);
+            IOUtils.copy(is, decoded);
         }
         decoded.flush();
         return new DecodeResult(parameters);
@@ -46,7 +47,7 @@ final class ASCII85Filter extends Filter
     {
         try (ASCII85OutputStream os = new ASCII85OutputStream(encoded))
         {
-            input.transferTo(os);
+            IOUtils.copy(input, os);
         }
         encoded.flush();
     }

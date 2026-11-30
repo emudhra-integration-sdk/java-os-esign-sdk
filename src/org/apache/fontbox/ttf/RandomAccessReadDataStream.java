@@ -16,6 +16,7 @@
  */
 package org.apache.fontbox.ttf;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -73,7 +74,7 @@ class RandomAccessReadDataStream extends TTFDataStream
      */
     RandomAccessReadDataStream(InputStream inputStream) throws IOException
     {
-        data = inputStream.readAllBytes();
+        data = IOUtils.toByteArray(inputStream);
         length = data.length;
     }
 

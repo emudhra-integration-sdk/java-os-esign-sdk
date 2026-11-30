@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.filter;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -199,6 +200,6 @@ final class CCITTFaxFilter extends Filter
         int rows = parameters.getInt(COSName.ROWS);
         CCITTFaxEncoderStream ccittFaxEncoderStream = 
                 new CCITTFaxEncoderStream(encoded, cols, rows, TIFFExtension.FILL_LEFT_TO_RIGHT);
-        input.transferTo(ccittFaxEncoderStream);
+        IOUtils.copy(input, ccittFaxEncoderStream);
     }
 }

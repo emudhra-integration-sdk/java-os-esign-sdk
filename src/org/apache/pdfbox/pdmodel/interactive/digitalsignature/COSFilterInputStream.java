@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.pdmodel.interactive.digitalsignature;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.ByteArrayInputStream;
 import java.io.FilterInputStream;
 import java.io.IOException;
@@ -78,7 +79,7 @@ public class COSFilterInputStream extends FilterInputStream
 
     public byte[] toByteArray() throws IOException
     {
-        return readAllBytes();
+        return IOUtils.toByteArray(this);
     }
 
     private void calculateRanges(int[] byteRange)

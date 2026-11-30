@@ -36,7 +36,7 @@ public class PDFourColours implements COSObjectable
 
     public PDFourColours()
     {
-        this.array = new COSArray(List.of(
+        this.array = new COSArray(java.util.Arrays.asList(
             COSNull.NULL,
             COSNull.NULL,
             COSNull.NULL,

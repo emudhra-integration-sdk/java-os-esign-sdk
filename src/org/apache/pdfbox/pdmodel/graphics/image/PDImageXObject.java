@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.pdmodel.graphics.image;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.awt.Rectangle;
@@ -169,7 +170,7 @@ public final class PDImageXObject extends PDXObject implements PDImage
         COSStream stream = document.getDocument().createCOSStream();
         try (OutputStream output = stream.createRawOutputStream())
         {
-            rawInput.transferTo(output);
+            IOUtils.copy(rawInput, output);
         }
         return stream;
     }

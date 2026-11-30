@@ -16,6 +16,7 @@
  */
 package org.apache.fontbox.pfb;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.ByteArrayInputStream;
 import java.io.EOFException;
 import java.io.IOException;
@@ -98,7 +99,7 @@ public class PfbParser
      */
     public PfbParser(final InputStream in) throws IOException 
     {
-        byte[] pfb = in.readAllBytes();
+        byte[] pfb = IOUtils.toByteArray(in);
         parsePfb(pfb);
     }
 

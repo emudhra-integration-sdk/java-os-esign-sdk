@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.pdmodel.common;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -131,9 +132,9 @@ public class PDStream implements COSObjectable
     private PDStream(PDDocument doc, InputStream input, COSBase filters) throws IOException
     {
         stream = doc.getDocument().createCOSStream();
-        try (input; OutputStream output = stream.createOutputStream(filters))
+        try (InputStream closeMe = input; OutputStream output = stream.createOutputStream(filters))
         {
-            input.transferTo(output);
+            IOUtils.copy(input, output);
         }
     }
 
@@ -405,7 +406,7 @@ public class PDStream implements COSObjectable
     {
         try (InputStream is = createInputStream())
         {
-            return is.readAllBytes();
+            return IOUtils.toByteArray(is);
         }
     }
     

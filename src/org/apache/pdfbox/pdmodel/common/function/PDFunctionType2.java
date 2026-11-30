@@ -57,13 +57,15 @@ public class PDFunctionType2 extends PDFunction
         super(function);
 
         COSDictionary cosObject = getCOSObject();
-        c0 = Objects.requireNonNullElseGet(cosObject.getCOSArray(COSName.C0), COSArray::new);
+        COSArray c0Array = cosObject.getCOSArray(COSName.C0);
+            c0 = c0Array != null ? c0Array : new COSArray();
         if (c0.isEmpty())
         {
             c0.add(COSFloat.ZERO);
         }
 
-        c1 = Objects.requireNonNullElseGet(cosObject.getCOSArray(COSName.C1), COSArray::new);
+        COSArray c1Array = cosObject.getCOSArray(COSName.C1);
+            c1 = c1Array != null ? c1Array : new COSArray();
         if (c1.isEmpty())
         {
             c1.add(COSFloat.ONE);

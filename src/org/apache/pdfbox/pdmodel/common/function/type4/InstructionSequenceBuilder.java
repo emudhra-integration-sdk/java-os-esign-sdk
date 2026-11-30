@@ -26,8 +26,10 @@ import java.util.regex.Pattern;
  */
 public final class InstructionSequenceBuilder extends Parser.AbstractSyntaxHandler
 {
-    private static final Predicate<String> MATCHES_INTEGER = Pattern.compile("[\\+\\-]?\\d+").asMatchPredicate();
-    private static final Predicate<String> MATCHES_REAL = Pattern.compile("\\-?\\d*\\.\\d*([Ee]\\-?\\d+)?").asMatchPredicate();
+    private static final Pattern MATCHES_INTEGER_PATTERN = Pattern.compile("[\\+\\-]?\\d+");
+    private static final Predicate<String> MATCHES_INTEGER = s -> MATCHES_INTEGER_PATTERN.matcher(s).matches();
+    private static final Pattern MATCHES_REAL_PATTERN = Pattern.compile("\\-?\\d*\\.\\d*([Ee]\\-?\\d+)?");
+    private static final Predicate<String> MATCHES_REAL = s -> MATCHES_REAL_PATTERN.matcher(s).matches();
 
     private final InstructionSequence mainSequence = new InstructionSequence();
     private final Stack<InstructionSequence> seqStack = new Stack<>();

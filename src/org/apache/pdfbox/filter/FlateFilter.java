@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.filter;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -41,7 +42,7 @@ final class FlateFilter extends Filter
         try (FlateFilterDecoderStream decoderStream = new FlateFilterDecoderStream(encoded))
         {
             OutputStream wrapPredictor = Predictor.wrapPredictor(decoded, decodeParams);
-            decoderStream.transferTo(wrapPredictor);
+            IOUtils.copy(decoderStream, wrapPredictor);
             wrapPredictor.flush();
         }
         return new DecodeResult(parameters);
@@ -55,7 +56,7 @@ final class FlateFilter extends Filter
         Deflater deflater = new Deflater(compressionLevel);
         try (DeflaterOutputStream out = new DeflaterOutputStream(encoded,deflater))
         {
-            input.transferTo(out);
+            IOUtils.copy(input, out);
         }
         encoded.flush();
         deflater.end();

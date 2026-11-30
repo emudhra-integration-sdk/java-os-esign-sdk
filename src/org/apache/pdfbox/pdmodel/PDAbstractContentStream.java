@@ -1689,9 +1689,10 @@ abstract class PDAbstractContentStream implements Closeable
         String[] words = StringUtil.tokenizeOnSpace(text);
         for (String word : words)
         {
-            if (word.length() == 1 && word.isBlank())
+            if (word.length() == 1 && word.trim().isEmpty())
             {
-                out.writeBytes(font.encode(word));
+                byte[] encodedWord = font.encode(word);
+            out.write(encodedWord, 0, encodedWord.length);
             }
             else
             {
@@ -1750,7 +1751,8 @@ abstract class PDAbstractContentStream implements Closeable
         List<Integer> glyphIdsAfterGsub = gsubWorker.applyTransforms(originalGlyphIds);
         for (Integer glyphId : glyphIdsAfterGsub)
         {
-            out.writeBytes(font.encodeGlyphId(glyphId));
+            byte[] encodedGlyph = font.encodeGlyphId(glyphId);
+            out.write(encodedGlyph, 0, encodedGlyph.length);
         }
 
         return glyphIdsAfterGsub;

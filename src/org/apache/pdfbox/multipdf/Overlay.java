@@ -16,6 +16,7 @@
  */
 package org.apache.pdfbox.multipdf;
 
+import org.apache.pdfbox.io.IOUtils;
 import java.awt.geom.AffineTransform;
 import java.io.Closeable;
 import java.io.File;
@@ -356,7 +357,7 @@ public class Overlay implements Closeable
             {
                 try (InputStream in = contentStream.createInputStream())
                 {
-                    in.transferTo(out);
+                    IOUtils.copy(in, out);
                     out.flush();
                 }
             }

@@ -408,7 +408,7 @@ public class COSStream extends COSDictionary implements Closeable
     {
         try (InputStream input = createInputStream())
         {
-            byte[] array = input.readAllBytes();
+            byte[] array = IOUtils.toByteArray(input);
             COSString string = new COSString(array);
             return string.getString();
         }

@@ -426,7 +426,7 @@ public abstract class PDCIDFont implements COSObjectable, PDFontLike, PDVectorFo
         if (stream != null)
         {
             InputStream is = stream.createInputStream();
-            byte[] mapAsBytes = is.readAllBytes();
+            byte[] mapAsBytes = IOUtils.toByteArray(is);
             IOUtils.closeQuietly(is);
             int numberOfInts = mapAsBytes.length / 2;
             cid2gid = new int[numberOfInts];

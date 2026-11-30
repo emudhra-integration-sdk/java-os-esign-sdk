@@ -590,10 +590,15 @@ public final class PdfEngine {
                     if (start >= pagePositions.size() || end >= pagePositions.size()) continue;
                     TextPosition tpStart = pagePositions.get(start);
                     TextPosition tpEnd   = pagePositions.get(end);
+                    // TextPosition Y is measured from the top of the page; signature rectangles
+                    // use PDF user space (origin bottom-left), so flip it: y1 = baseline, y2 = top.
+                    float pageHeight = tpStart.getPageHeight();
+                    float baseline = pageHeight - tpStart.getYDirAdj();
+                    float textHeight = Math.max(tpStart.getHeightDir(), tpEnd.getHeightDir());
                     results.add(new PageTextMatch(pageNum,
-                            tpStart.getXDirAdj(), tpStart.getYDirAdj(),
+                            tpStart.getXDirAdj(), baseline,
                             tpEnd.getXDirAdj() + tpEnd.getWidthDirAdj(),
-                            tpEnd.getYDirAdj() + tpEnd.getHeightDir()));
+                            baseline + textHeight));
                 }
             }
         }

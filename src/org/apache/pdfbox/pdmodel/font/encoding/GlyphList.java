@@ -239,7 +239,7 @@ public final class GlyphList
                 int start = name.length() == 7 ? 3 : 1;
                 try
                 {
-                    int codePoint = Integer.parseInt(name, start, start + 4, 16);
+                    int codePoint = Integer.parseInt(name.substring(start, start + 4), 16);
                     if (codePoint > 0xD7FF && codePoint < 0xE000)
                     {
                         LOG.warn("Unicode character name with disallowed code area: {}", name);

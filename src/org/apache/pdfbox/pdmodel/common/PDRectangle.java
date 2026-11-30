@@ -116,7 +116,7 @@ public class PDRectangle implements COSObjectable
      */
     public PDRectangle( float x, float y, float width, float height )
     {
-        rectArray = new COSArray(List.of(
+        rectArray = new COSArray(java.util.Arrays.asList(
             new COSFloat( x ),
             new COSFloat( y ),
             new COSFloat( x + width ),
@@ -131,7 +131,7 @@ public class PDRectangle implements COSObjectable
      */
     public PDRectangle( BoundingBox box )
     {
-        rectArray = new COSArray(List.of(
+        rectArray = new COSArray(java.util.Arrays.asList(
             new COSFloat( box.getLowerLeftX() ),
             new COSFloat( box.getLowerLeftY() ),
             new COSFloat( box.getUpperRightX() ),
@@ -155,7 +155,7 @@ public class PDRectangle implements COSObjectable
                 values[i] = values[i] > 0 ? Integer.MAX_VALUE : -Integer.MAX_VALUE;
             }
         }
-        rectArray = new COSArray(List.of(
+        rectArray = new COSArray(java.util.Arrays.asList(
             // we have to start with the lower left corner
             new COSFloat( Math.min(values[0],values[2] )),
             new COSFloat( Math.min(values[1],values[3] )),

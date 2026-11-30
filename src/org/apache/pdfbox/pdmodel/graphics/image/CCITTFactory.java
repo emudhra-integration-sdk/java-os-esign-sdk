@@ -236,7 +236,7 @@ public final class CCITTFactory
             OutputStream os,
             COSDictionary params, int number) throws IOException
     {
-        try (os)
+        try (OutputStream closeMe = os)
         {
             // First check the basic tiff header
             reader.seek(0);
