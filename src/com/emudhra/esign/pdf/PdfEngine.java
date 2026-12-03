@@ -148,6 +148,7 @@ public final class PdfEngine {
         try (PDDocument doc = loadDoc(pdfBytes, password)) {
             // All-or-nothing: validate the full multi-page spec BEFORE any mutation.
             validateMultiPageSpec(spec, doc.getNumberOfPages());
+            List<COSDictionary> earlierAnnots = existingAnnotations(doc);
 
             PDSignature sig = new PDSignature();
             sig.setFilter(PDSignature.FILTER_ADOBE_PPKLITE);
@@ -189,13 +190,12 @@ public final class PdfEngine {
                 setMDPPermission(doc, sig, 1);
             }
 
-            // De-merge the single widget addSignature created into N per-page widgets that
-            // share ONE /V (one digest/PKCS7/ByteRange), then build the active mode's
-            // appearance on every widget. /V stays only on the field; kids stay pure widgets.
+            // One signature field per box, all sharing ONE /V (one digest/PKCS7/ByteRange),
+            // then build the active mode's appearance on every box.
             if (!spec.rects.isEmpty()) {
                 PDSignatureField field = findSignatureField(doc, sig);
                 if (field != null) {
-                    List<PDAnnotationWidget> widgets = splitIntoWidgets(doc, field, spec);
+                    List<PDAnnotationWidget> widgets = placeSignatureBoxes(doc, field, spec);
                     PdfRect r0 = spec.rects.get(0);
 
                     // Build the active mode's shared resource ONCE (decode/rasterize a single time).
@@ -242,6 +242,7 @@ public final class PdfEngine {
                 }
             }
 
+            keepUnchanged(earlierAnnots);
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             ExternalSigningSupport externalSigning = doc.saveIncrementalForExternalSigning(baos);
 
@@ -356,6 +357,7 @@ public final class PdfEngine {
                 if (end > newestEnd) { newestEnd = end; newest = s; }
             }
             if (newest == null) return signedPdf;
+            List<COSDictionary> earlierAnnots = existingAnnotations(doc);
 
             PDType1Font font = new PDType1Font(Standard14Fonts.getMappedFontName(style.baseFontName));
             boolean added = false;
@@ -400,10 +402,35 @@ public final class PdfEngine {
             }
             if (!added) return signedPdf;
 
+            keepUnchanged(earlierAnnots);
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             doc.saveIncremental(baos);
             return baos.toByteArray();
         }
+    }
+
+    /** Annotation dictionaries already on the document's pages (earlier signers' boxes, comments, ...). */
+    private static List<COSDictionary> existingAnnotations(PDDocument doc) {
+        List<COSDictionary> out = new ArrayList<>();
+        for (PDPage p : doc.getPages()) {
+            COSArray annots = p.getCOSObject().getCOSArray(COSName.ANNOTS);
+            if (annots == null) continue;
+            for (int i = 0; i < annots.size(); i++) {
+                COSBase b = annots.getObject(i);
+                if (b instanceof COSDictionary) out.add((COSDictionary) b);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Rebuilding a page's /Annots (addSignature, setAnnotations) flags every annotation in it as
+     * updated, so the incremental save would re-write earlier signers' boxes. Acrobat then reports
+     * those earlier signatures as "altered or corrupted". This SDK never edits an existing
+     * annotation, so clear the flag: the new revision only references them.
+     */
+    private static void keepUnchanged(List<COSDictionary> earlierAnnots) {
+        for (COSDictionary d : earlierAnnots) d.setNeedToBeUpdated(false);
     }
 
     private static PDPage pageOf(PDDocument doc, PDAnnotationWidget widget) throws IOException {
@@ -658,73 +685,44 @@ public final class PdfEngine {
     }
 
     /**
-     * De-merges the single field+widget dictionary that addSignature created into a field
-     * with N pure /Kids widget annotations — one per selected page — all sharing the field's
-     * single /V. /V and /FT remain ONLY on the field dict; the kids carry no /V, /FT or shared
-     * digest. This is what makes one signature (one digest/PKCS7/ByteRange) appear on N pages.
+     * Places one signature on N boxes as N merged field+widget dictionaries — one terminal
+     * signature field per box — that all reference the SAME /V (one digest/PKCS7/ByteRange).
+     * Box 0 is the field addSignature created; boxes 1..n-1 are new fields named
+     * "&lt;name&gt;_2", "&lt;name&gt;_3", ... added to /Fields and to their page's /Annots.
+     * Not one field with N /Kids widgets: Acrobat reports earlier signers of such fields as
+     * "altered or corrupted" once a later signer signs.
      */
-    private List<PDAnnotationWidget> splitIntoWidgets(PDDocument doc, PDSignatureField field,
+    private List<PDAnnotationWidget> placeSignatureBoxes(PDDocument doc, PDSignatureField field,
             SignatureFieldSpec spec) throws IOException {
         COSDictionary fd = field.getCOSObject();
-        int n = spec.pages.size();
+        COSBase sigValue = fd.getDictionaryObject(COSName.V);
+        String name = field.getPartialName();
+        COSArray fields = doc.getDocumentCatalog().getAcroForm(null).getCOSObject().getCOSArray(COSName.FIELDS);
 
-        // Keys that belong to the widget (annotation), not the field — peeled onto kid 0.
-        COSName[] WKEYS = {
-            COSName.SUBTYPE, COSName.RECT, COSName.AP, COSName.P, COSName.F,
-            COSName.getPDFName("MK"), COSName.getPDFName("BS")
-        };
-
-        // --- Widget 0: move the widget keys off the merged field dict into a pure kid ---
-        COSDictionary kid0 = new COSDictionary();
-        for (COSName k : WKEYS) {
-            COSBase v = fd.getItem(k);
-            if (v != null) {
-                kid0.setItem(k, v);
-                fd.removeItem(k);
-            }
-        }
-        kid0.setItem(COSName.TYPE, COSName.ANNOT);
-        kid0.setItem(COSName.SUBTYPE, COSName.WIDGET);
-        kid0.setItem(COSName.PARENT, fd);
-
-        // The parent is now a pure field (/FT,/T,/V,/Ff,/Kids) — drop the leftover /Type=/Annot
-        // that the merged field+widget dict carried so it is no longer mislabelled as an annotation.
-        fd.removeItem(COSName.TYPE);
-
-        PDAnnotationWidget w0 = new PDAnnotationWidget(kid0);
-        PdfRect r0 = spec.rects.get(0);
-        w0.setRectangle(new PDRectangle(r0.llx, r0.lly, r0.getWidth(), r0.getHeight()));
-        PDPage page0 = doc.getPage(spec.pages.get(0) - 1);
-        kid0.setItem(COSName.P, page0.getCOSObject());
-
-        COSArray kids = new COSArray();
-        kids.add(kid0);
         List<PDAnnotationWidget> out = new ArrayList<>();
-        out.add(w0);
-        // Replace the merged field ref on page 0 with the de-merged widget.
-        attachWidgetToPage(doc, page0, w0, fd);
-
-        // --- Widgets 1..n-1: brand-new pure widget dicts (no /V, no /FT, no /AP yet) ---
-        for (int i = 1; i < n; i++) {
-            COSDictionary kid = new COSDictionary();
-            kid.setItem(COSName.TYPE, COSName.ANNOT);
-            kid.setItem(COSName.SUBTYPE, COSName.WIDGET);
-            kid.setItem(COSName.PARENT, fd);
-            kid.setItem(COSName.F, COSInteger.get(4)); // Print flag
-
-            PDAnnotationWidget wi = new PDAnnotationWidget(kid);
-            PdfRect ri = spec.rects.get(i);
-            wi.setRectangle(new PDRectangle(ri.llx, ri.lly, ri.getWidth(), ri.getHeight()));
-            PDPage pagei = doc.getPage(spec.pages.get(i) - 1);
-            kid.setItem(COSName.P, pagei.getCOSObject());
-
-            kids.add(kid);
-            out.add(wi);
-            attachWidgetToPage(doc, pagei, wi, null);
+        for (int i = 0; i < spec.pages.size(); i++) {
+            COSDictionary box;
+            if (i == 0) {
+                box = fd; // already in /Fields and on its page (addSignature)
+            } else {
+                box = new COSDictionary();
+                box.setItem(COSName.FT, COSName.SIG);
+                box.setString(COSName.T, name + "_" + (i + 1));
+                box.setItem(COSName.V, sigValue);
+                box.setItem(COSName.TYPE, COSName.ANNOT);
+                box.setItem(COSName.SUBTYPE, COSName.WIDGET);
+                box.setInt(COSName.F, 132); // Print + Locked, as addSignature sets on box 0
+                fields.add(box);
+            }
+            PDAnnotationWidget w = new PDAnnotationWidget(box);
+            PdfRect r = spec.rects.get(i);
+            w.setRectangle(new PDRectangle(r.llx, r.lly, r.getWidth(), r.getHeight()));
+            PDPage page = doc.getPage(spec.pages.get(i) - 1);
+            box.setItem(COSName.P, page.getCOSObject());
+            attachWidgetToPage(doc, page, w, null);
+            out.add(w);
         }
-
-        fd.setItem(COSName.KIDS, kids);
-        fd.setNeedToBeUpdated(true);
+        fields.setNeedToBeUpdated(true);
         return out;
     }
 
@@ -840,7 +838,7 @@ public final class PdfEngine {
         // --- Prepare text lines ---
         String text = (ap != null && ap.layer2Text != null && !ap.layer2Text.trim().isEmpty())
                 ? ap.layer2Text : "Digitally Signed.";
-        PDType1Font font = new PDType1Font(Standard14Fonts.FontName.TIMES_ITALIC);
+        PDType1Font font = new PDType1Font(Standard14Fonts.getMappedFontName(ap != null ? ap.baseFont : "Helvetica"));
         List<String> rawLines = new ArrayList<>();
         for (String l : text.split("\n")) if (!l.trim().isEmpty()) rawLines.add(encodable(font, l.trim()));
 
@@ -940,7 +938,7 @@ public final class PdfEngine {
         float fontSize = (ap != null && ap.fontSize > 0) ? (float) ap.fontSize : 8f;
         float leading  = fontSize * 1.5f;
 
-        PDType1Font font = new PDType1Font(Standard14Fonts.FontName.TIMES_ITALIC);
+        PDType1Font font = new PDType1Font(Standard14Fonts.getMappedFontName(ap != null ? ap.baseFont : "Helvetica"));
 
         // Shrink until all lines fit vertically
         while (lineCount * leading > availH && fontSize > 4f) {
@@ -1058,7 +1056,7 @@ public final class PdfEngine {
         float fontSize = (ap != null && ap.fontSize > 0) ? (float) ap.fontSize : 8f;
         float leading  = fontSize * 1.5f;
 
-        PDType1Font font = new PDType1Font(Standard14Fonts.FontName.TIMES_ITALIC);
+        PDType1Font font = new PDType1Font(Standard14Fonts.getMappedFontName(ap != null ? ap.baseFont : "Helvetica"));
 
         // Shrink for height
         while (lineCount * leading > availH && fontSize > 4f) {

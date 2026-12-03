@@ -41,6 +41,7 @@ public class eSignInputBuilder {
     private String pdfPassword;
     private boolean patchSignatureAppearance = false;
     private eSign.Coordinates textContentPosition = eSign.Coordinates.TopLeft;
+    private eSign.SignatureFont signatureFont = eSign.SignatureFont.Arial;
 
     private eSign.InputType inputType = eSign.InputType.PDF;
     private EncryptedAadhaarConfig encryptedAadhaarConfig;
@@ -235,11 +236,18 @@ public class eSignInputBuilder {
         return this;
     }
 
+    /** Font of the signature box text (StandardSignature, advanceSignature, ColoredGraphic text). Default Arial. */
+    public eSignInputBuilder setSignatureFont(eSign.SignatureFont signatureFont) {
+        this.signatureFont = signatureFont;
+        return this;
+    }
+
     public eSignInput build() {
         eSignInput input = new eSignInput(this.docBase64, this.docInfo, this.docURL, this.location, this.reason, this.signedBy, this.coSign, this.pageTobeSigned, this.coordinates, this.pageNumbers, this.pageLevelCoordinates, this.appearanceText, this.docHash, this.inputType, this.rightOrigin, this.contentSearch, this.signatureFontSize, this.signatureImage, this.appearanceType, this.oneLiner, this.advanceSignature, this.coloredGraphicInputs, this.customStyle, this.borderRequired, this.tickRequired, this.pdfPassword, this.patchSignatureAppearance);
         input.setEncryptedAadhaarConfig(this.encryptedAadhaarConfig);
         input.setEncryptedAadhaarFlowEnabled(this.encryptedAadhaarFlowEnabled);
         input.setTextContentPosition(this.textContentPosition);
+        input.setSignatureFont(this.signatureFont);
         return input;
     }
 }

@@ -31,7 +31,7 @@ import java.util.TimeZone;
  * &rarr; certificate CN: set {@code signerName} and it wins; leave it unset and
  * the Aadhaar name is shown instead.
  *
- * <p><b>Note on fonts:</b> the appearance is drawn with non-embedded Helvetica
+ * <p><b>Note on fonts:</b> the appearance is drawn with a non-embedded standard font ({@link #setFont}, default Arial)
  * in WinAnsi encoding, so only Latin-1 characters render. An Aadhaar name in a
  * regional script needs an embedded Unicode font, which this class does not yet
  * support.
@@ -106,10 +106,12 @@ public class AadhaarSignatureAppearance {
     private float leading;
     /** Text colour as "RRGGBB" or "#RRGGBB"; null is black. */
     private String fontColorHex;
-    /** Draw the block in italic (Helvetica-Oblique). */
+    /** Draw the block in italic. */
     private boolean italic;
-    /** Draw the block in bold (Helvetica-Bold). */
+    /** Draw the block in bold. */
     private boolean bold;
+    /** Font family of the block; default Arial. */
+    private eSign.SignatureFont font = eSign.SignatureFont.Arial;
 
     private float marginLeft = 4f;
     private float marginRight = 4f;
@@ -299,16 +301,7 @@ public class AadhaarSignatureAppearance {
      * nothing is embedded and the file size is unchanged.
      */
     protected String resolveBaseFontName() {
-        if (bold && italic) {
-            return "Helvetica-BoldOblique";
-        }
-        if (bold) {
-            return "Helvetica-Bold";
-        }
-        if (italic) {
-            return "Helvetica-Oblique";
-        }
-        return "Helvetica";
+        return font.baseFont(bold, italic);
     }
 
     private static boolean isBlank(String s) {
@@ -433,6 +426,9 @@ public class AadhaarSignatureAppearance {
 
     public boolean isBold() { return bold; }
     public void setBold(boolean bold) { this.bold = bold; }
+
+    public eSign.SignatureFont getFont() { return font; }
+    public void setFont(eSign.SignatureFont font) { this.font = font != null ? font : eSign.SignatureFont.Arial; }
 
     public float getMarginLeft() { return marginLeft; }
     public void setMarginLeft(float marginLeft) { this.marginLeft = marginLeft; }

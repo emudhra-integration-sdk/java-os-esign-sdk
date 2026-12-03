@@ -61,4 +61,12 @@ public final class AppearanceSpec {
         this.blankText = blank;
         return this;
     }
+
+    /** Standard PDF font name for the box text (from eSign.SignatureFont). */
+    public String baseFont = "Helvetica";
+
+    public AppearanceSpec withFont(String baseFont) {
+        if (baseFont != null) this.baseFont = baseFont;
+        return this;
+    }
 }

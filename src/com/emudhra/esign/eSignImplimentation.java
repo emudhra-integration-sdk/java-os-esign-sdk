@@ -1681,7 +1681,8 @@ public final class eSignImplimentation {
                 false, oneLinerText, imageBytes,
                 advanceImageType, advanceSvgBytes, leftSideText, rightSideText,
                 rightBorderRgb, leftBorderRgb)
-                .withTextLayout(input.getTextContentPosition(), input.isShowAadhaarOnSignature());
+                .withTextLayout(input.getTextContentPosition(), input.isShowAadhaarOnSignature())
+                .withFont(input.getSignatureFont().baseFont(false, false));
     }
 
     private BorderSpec buildBorderSpec(eSignInput input) {

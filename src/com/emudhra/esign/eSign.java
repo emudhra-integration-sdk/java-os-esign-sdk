@@ -28,6 +28,28 @@ public class eSign {
     private final int proxyPort;
     private final int SignatureContents;
 
+    /**
+     * Font of the signature box text and of the signer-details stamp. These are the standard PDF
+     * fonts, so nothing is embedded: Arial is drawn as Helvetica, which Acrobat renders with Arial
+     * (the same font the older SDK used). Default Arial.
+     */
+    public enum SignatureFont {
+        Arial("Helvetica", "Helvetica-Bold", "Helvetica-Oblique", "Helvetica-BoldOblique"),
+        TimesNewRoman("Times-Roman", "Times-Bold", "Times-Italic", "Times-BoldItalic"),
+        Courier("Courier", "Courier-Bold", "Courier-Oblique", "Courier-BoldOblique");
+
+        private final String[] baseFonts;
+
+        SignatureFont(String... baseFonts) {
+            this.baseFonts = baseFonts;
+        }
+
+        /** The standard PDF font name for this family in the given style. */
+        public String baseFont(boolean bold, boolean italic) {
+            return baseFonts[(bold ? 1 : 0) + (italic ? 2 : 0)];
+        }
+    }
+
     public enum Coordinates {
         TopLeft,
         TopMiddle,

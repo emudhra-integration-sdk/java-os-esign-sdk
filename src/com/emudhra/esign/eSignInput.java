@@ -233,6 +233,16 @@ public final class eSignInput {
         return encryptedAadhaarFlowEnabled;
     }
 
+    private eSign.SignatureFont signatureFont = eSign.SignatureFont.Arial;
+
+    public eSign.SignatureFont getSignatureFont() {
+        return signatureFont;
+    }
+
+    void setSignatureFont(eSign.SignatureFont signatureFont) {
+        this.signatureFont = signatureFont != null ? signatureFont : eSign.SignatureFont.Arial;
+    }
+
     void setEncryptedAadhaarFlowEnabled(boolean encryptedAadhaarFlowEnabled) {
         this.encryptedAadhaarFlowEnabled = encryptedAadhaarFlowEnabled;
     }

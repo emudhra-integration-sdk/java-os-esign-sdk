@@ -72,7 +72,7 @@ Use `prepareDocuments()` and `appendSignatures()` to decouple PDF processing fro
 ## Prerequisites
 
 - **Java 8** or higher
-- **eSignASPLibrary5_14.jar** (the SDK JAR from `dist/`)
+- **eSignASPLibrary5_15.jar** (the SDK JAR from `dist/`)
 - **All dependency JARs** from the `lib/` folder:
   - batik-all-1.17.jar
   - commons-io-2.14.0.jar
@@ -982,7 +982,8 @@ Passing an appearance is enough to trigger the overlay on its own. Still set `se
 | `setAdditionalLines(List<String>)` | null | Literal lines appended in both modes |
 | `setDateFormat(String)` | `"dd-MMM-yyyy HH:mm:ss"` | `SimpleDateFormat` pattern |
 | `setTimeZone(String)` | `"IST"` | Zone for `{date}` |
-| `setItalic(boolean)` / `setBold(boolean)` | `false` | Selects among the base-14 Helvetica faces; nothing is embedded |
+| `setFont(eSign.SignatureFont)` | `Arial` | `Arial`, `TimesNewRoman` or `Courier`; standard PDF fonts, nothing is embedded |
+| `setItalic(boolean)` / `setBold(boolean)` | `false` | Bold / italic face of the selected font |
 | `setFontSize(float)` | `0` | `0` auto-fits; any other value is used as-is |
 | `setLeading(float)` | `0` | `0` uses the font size |
 | `setFontColorHex(String)` | null | `"RRGGBB"` or `"#RRGGBB"`; invalid values fall back to black |
@@ -1872,6 +1873,7 @@ Builder for creating `eSignInput` objects. Start with `eSignInputBuilder.init()`
 | `setPdfPassword(String)` | String | Password for encrypted PDFs |
 | `setShowAadhaarOnSignature(boolean)` | boolean | When `true`, adds a locked stamp over the signature box after signing, showing the signer name and masked Aadhaar number from the gateway certificate; the Phase 1 `StandardSignature` box is left blank. Font size is auto-fitted. Default: `false`. See [Aadhaar Appearance Patching](#aadhaar-appearance-patching). |
 | `setPatchSignatureAppearance(boolean)` | boolean | Alias of `setShowAadhaarOnSignature(boolean)` |
+| `setSignatureFont(eSign.SignatureFont)` | SignatureFont | Font of the signature box text: `Arial` (default), `TimesNewRoman` or `Courier`. Standard PDF fonts, nothing is embedded; Arial is drawn as Helvetica, which Acrobat displays as Arial. Set the same value on `AadhaarSignatureAppearance.setFont` to use it for the Aadhaar stamp too. |
 | `setTextContentPosition(Coordinates)` | Coordinates | Position of text within the signature box. Accepts any `eSign.Coordinates` value (`TopLeft`, `TopMiddle`, `TopRight`, `CenterLeft`, `CenterMiddle`, `CenterRight`, `BottomLeft`, `BottomMiddle`, `BottomRight`). Default: `TopLeft`. Applies to `StandardSignature` and the Aadhaar stamp; no effect on the other appearance types. |
 | `setEncryptedAadhaarFlowEnabled(boolean)` | boolean | Opt in to the Encrypted Aadhaar flow. Must be `true` for the encrypted flow to activate. Default: `false`. See [Encrypted Aadhaar Flow](#encrypted-aadhaar-flow). |
 | `setEncryptedAadhaarConfig(EncryptedAadhaarConfig)` | EncryptedAadhaarConfig | Aadhaar number and UIDAI public-key certificate for the Encrypted Aadhaar flow. Has no effect unless `setEncryptedAadhaarFlowEnabled(true)` is also set. |
@@ -2123,6 +2125,6 @@ ant compile
 ant clean
 ```
 
-Output JAR: `dist/eSignASPLibrary5_14.jar`
+Output JAR: `dist/eSignASPLibrary5_15.jar`
 
 The compiled JAR and all dependency JARs in `lib/` must be on your classpath.
