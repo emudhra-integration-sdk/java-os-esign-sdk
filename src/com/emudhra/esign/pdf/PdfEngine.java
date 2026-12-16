@@ -868,10 +868,15 @@ public final class PdfEngine {
         apStream.setBBox(new PDRectangle(w, h));
 
         try (PDPageContentStream cs = new PDPageContentStream(doc, apStream)) {
-            // White background
-            cs.setNonStrokingColor(1f, 1f, 1f);
-            cs.addRect(0, 0, w, h);
-            cs.fill();
+            // White background — only when this box carries the text. A blank box
+            // (showAadhaarOnSignature) must stay transparent: Acrobat, PDFium and pdf.js
+            // draw form-field widgets above markup annotations, so an opaque widget hides
+            // the post-sign signer-details Stamp until the user selects it.
+            if (drawText) {
+                cs.setNonStrokingColor(1f, 1f, 1f);
+                cs.addRect(0, 0, w, h);
+                cs.fill();
+            }
 
             // Text colour
             if (ap != null && ap.fontColor != null) {
