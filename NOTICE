@@ -2,23 +2,62 @@ eSign Java SDK
 Copyright (c) 2025 eMudhra Limited
 
 This product includes software developed by third parties.
-The following third-party libraries are used in this project:
+The following third-party libraries are used in this project.
+
+The full texts of the licences referred to below are in:
+  - LICENSE                            (Apache License, Version 2.0)
+  - licenses/THIRD-PARTY-LICENSES.txt  (licences of the components that
+                                        Apache PDFBox bundles, Bouncy Castle,
+                                        SLF4J and Stax2)
+The SDK jar carries all three files in META-INF/.
 
 =======================================================================
-Apache PDFBox
+Apache PDFBox and Apache FontBox
 =======================================================================
-Version: 3.x (vendored as source under org.apache.pdfbox.*)
+Version: development build of the PDFBox 3.x / 4.0 line (not a released
+         version), bundled as source
 License: Apache License, Version 2.0
 Website: https://pdfbox.apache.org/
 Copyright (c) 2002-2024 The Apache Software Foundation
 
-=======================================================================
-Apache FontBox
-=======================================================================
-Version: 3.x (vendored as source under org.apache.fontbox.*)
-License: Apache License, Version 2.0
-Website: https://pdfbox.apache.org/
-Copyright (c) 2002-2024 The Apache Software Foundation
+MODIFIED by eMudhra Limited. Changes made to the original source:
+  - packages renamed from org.apache.pdfbox and org.apache.fontbox to
+    com.emudhra.shaded.pdfbox and com.emudhra.shaded.fontbox, so that the
+    bundled copy never clashes with a PDFBox an application already uses;
+  - adapted to compile and run on Java 8.
+This bundled copy is not a release of the Apache Software Foundation.
+
+The NOTICE file of Apache PDFBox reads:
+
+    Apache PDFBox
+    Copyright 2002-2026 The Apache Software Foundation
+
+    This product includes software developed at
+    The Apache Software Foundation (http://www.apache.org/).
+    Based on source code contributed to the original PDFBox project.
+    Copyright (c) 2002-2007, www.pdfbox.org
+
+    Includes the Adobe Glyph List
+    Copyright 1997, 1998, 2002, 2007, 2010 Adobe Systems Incorporated.
+
+    Includes the Zapf Dingbats Glyph List
+    Copyright 2002, 2010 Adobe Systems Incorporated.
+
+    Includes the Bidi Mirroring Glyph Property (BidiMirroring-8.0.0.txt)
+    Copyright 1991-2015 Unicode, Inc.
+
+    Includes parts of TwelveMonkeys ImageIO
+    Copyright 2008-2016 Harald Kuhr
+
+    Includes the CMYK ICC-profile (CGATS001Compat-v2-micro.icc)
+    https://github.com/saucecontrol/Compact-ICC-Profiles
+    Released to the public domain under the Creative Commons CC0 license
+    by Clinton Ingram, saucecontrol
+
+The bundled copy also contains the Adobe Font Metrics (AFM) for the 14
+standard PDF fonts, the Adobe CMaps for PDF fonts and the Liberation Sans
+font (SIL Open Font License 1.1). The licences of all these components
+are in licenses/THIRD-PARTY-LICENSES.txt.
 
 =======================================================================
 Apache Batik - SVG Toolkit
@@ -83,15 +122,9 @@ Stax2 API
 Version: 4.2.1
 License: BSD 2-Clause License
 Website: https://github.com/FasterXML/stax2-api
-Copyright (c) FasterXML, LLC
+Copyright (c) 2010- FasterXML.com
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-1. Redistributions of source code must retain the above copyright notice,
-   this list of conditions and the following disclaimer.
-2. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
+Full licence text: licenses/THIRD-PARTY-LICENSES.txt
 
 =======================================================================
 SLF4J - Simple Logging Facade for Java
@@ -101,15 +134,8 @@ License: MIT License
 Website: https://www.slf4j.org/
 Copyright (c) 2004-2021 QOS.ch
 
-Permission is hereby granted, free of charge, to any person obtaining a
-copy of this software and associated documentation files (the "Software"),
-to deal in the Software without restriction, including without limitation
-the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included
-in all copies or substantial portions of the Software.
+Full licence text: licenses/THIRD-PARTY-LICENSES.txt
+(the slf4j jars carry no licence file of their own).
 
 =======================================================================
 W3C SVG DOM API
@@ -118,6 +144,7 @@ Version: 1.1.0
 License: W3C Software and Document License
 Website: https://www.w3.org/Graphics/SVG/
 Copyright (c) World Wide Web Consortium
+The jar carries its own licence texts (about_files/).
 
 =======================================================================
 Bouncy Castle Cryptography Library
@@ -127,19 +154,11 @@ License: MIT License
 Website: https://www.bouncycastle.org/
 Copyright (c) 2000-2021 The Legion of the Bouncy Castle Inc.
 
-A modified fork of Bouncy Castle is embedded as source, repackaged under
-the org.emcastle.* namespace. It is used for CMS/PKCS#7, X.509 certificate
-parsing, OCSP/CRL checks and hashing.
+MODIFIED by eMudhra Limited: a modified fork of Bouncy Castle is embedded
+as source, repackaged under the org.emcastle.* namespace. It is used for
+CMS/PKCS#7, X.509 certificate parsing, OCSP/CRL checks and hashing.
 
-Permission is hereby granted, free of charge, to any person obtaining a
-copy of this software and associated documentation files (the "Software"),
-to deal in the Software without restriction, including without limitation
-the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included
-in all copies or substantial portions of the Software.
+Full licence text: licenses/THIRD-PARTY-LICENSES.txt
 
 =======================================================================
 Apache License, Version 2.0

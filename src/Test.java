@@ -12,10 +12,10 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 import java.util.Scanner;
-import org.apache.pdfbox.Loader;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.text.PDFTextStripper;
-import org.apache.pdfbox.text.TextPosition;
+import com.emudhra.shaded.pdfbox.Loader;
+import com.emudhra.shaded.pdfbox.pdmodel.PDDocument;
+import com.emudhra.shaded.pdfbox.text.PDFTextStripper;
+import com.emudhra.shaded.pdfbox.text.TextPosition;
 public class Test {
 
     public static void main(String[] args) throws Exception {

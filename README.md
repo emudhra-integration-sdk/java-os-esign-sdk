@@ -158,7 +158,7 @@ ant compile
 ant clean
 ```
 
-Output JAR: `dist/eSignASPLibrary5_16.jar`
+Output JAR: `dist/eSignASPLibrary5_17.jar`
 
 ## Dependencies
 
@@ -181,8 +181,8 @@ The SDK also embeds the following libraries as vendored source:
 
 | Library | Vendored As | License |
 |---------|-------------|---------|
-| [Apache PDFBox 3.x](https://pdfbox.apache.org/) | `org.apache.pdfbox.*` | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| [Apache FontBox 3.x](https://pdfbox.apache.org/) | `org.apache.fontbox.*` | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [Apache PDFBox](https://pdfbox.apache.org/) (3.x API, modified) | `com.emudhra.shaded.pdfbox.*` (renamed, so it never clashes with an application's own PDFBox) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [Apache FontBox](https://pdfbox.apache.org/) (3.x API, modified) | `com.emudhra.shaded.fontbox.*` (renamed) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [Bouncy Castle](https://www.bouncycastle.org/) | `org.emcastle.*` | [MIT](https://opensource.org/licenses/MIT) |
 
 See [NOTICE](NOTICE) for full third-party attribution details.

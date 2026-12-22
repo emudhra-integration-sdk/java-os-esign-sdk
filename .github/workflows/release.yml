@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v5.16)'
+        description: 'Release tag (e.g. v5.17)'
         required: true
 
 permissions:
@@ -36,6 +36,7 @@ jobs:
         run: |
           echo "JAR=$(ls dist/eSignASPLibrary*.jar)" >> "$GITHUB_ENV"
           (cd lib && zip -q ../dependencies.zip *.jar)
+          zip -q dependencies.zip LICENSE NOTICE licenses/THIRD-PARTY-LICENSES.txt
 
       - name: Resolve tag
         run: echo "TAG=${{ github.event.inputs.tag || github.ref_name }}" >> "$GITHUB_ENV"

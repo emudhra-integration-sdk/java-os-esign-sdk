@@ -6,7 +6,7 @@
     <property name="classes.dir" value="${build.dir}/classes"/>
     <property name="dist.dir"    value="dist"/>
     <property name="lib.dir"     value="lib"/>
-    <property name="jar.name"    value="eSignASPLibrary5_16.jar"/>
+    <property name="jar.name"    value="eSignASPLibrary5_17.jar"/>
 
     <!-- Classpath: all JARs in lib/ -->
     <path id="compile.classpath">
@@ -39,9 +39,12 @@
     <target name="jar" depends="compile" description="Build the SDK JAR">
         <mkdir dir="${dist.dir}"/>
         <jar destfile="${dist.dir}/${jar.name}" basedir="${classes.dir}">
+            <!-- Licence files travel with the jar (Apache 2.0 sec. 4, MIT, BSD, OFL) -->
+            <metainf dir="${basedir}" includes="LICENSE,NOTICE"/>
+            <metainf dir="${basedir}/licenses" includes="THIRD-PARTY-LICENSES.txt"/>
             <manifest>
                 <attribute name="Implementation-Title"   value="eSign ASP Library"/>
-                <attribute name="Implementation-Version" value="5.16"/>
+                <attribute name="Implementation-Version" value="5.17"/>
                 <attribute name="Built-By"               value="eMudhra Limited"/>
             </manifest>
         </jar>

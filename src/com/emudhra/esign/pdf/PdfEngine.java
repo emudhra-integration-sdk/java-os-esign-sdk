@@ -16,38 +16,38 @@ import org.apache.batik.bridge.UserAgentAdapter;
 import org.apache.batik.gvt.GraphicsNode;
 import org.apache.batik.util.XMLResourceDescriptor;
 
-import org.apache.pdfbox.Loader;
-import org.apache.pdfbox.cos.COSArray;
-import org.apache.pdfbox.cos.COSBase;
-import org.apache.pdfbox.cos.COSDictionary;
-import org.apache.pdfbox.cos.COSInteger;
-import org.apache.pdfbox.cos.COSName;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDResources;
-import org.apache.pdfbox.pdmodel.common.PDRectangle;
-import org.apache.pdfbox.pdmodel.interactive.digitalsignature.ExternalSigningSupport;
-import org.apache.pdfbox.pdmodel.interactive.digitalsignature.PDSignature;
-import org.apache.pdfbox.pdmodel.interactive.digitalsignature.SignatureOptions;
-import org.apache.pdfbox.pdmodel.interactive.digitalsignature.visible.PDFTemplateCreator;
-import org.apache.pdfbox.pdmodel.interactive.digitalsignature.visible.PDVisibleSigBuilder;
-import org.apache.pdfbox.pdmodel.interactive.digitalsignature.visible.PDVisibleSignDesigner;
-import org.apache.pdfbox.pdmodel.interactive.form.PDAcroForm;
-import org.apache.pdfbox.pdmodel.interactive.form.PDField;
-import org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField;
-import org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotation;
-import org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotationWidget;
-import org.apache.pdfbox.pdmodel.interactive.annotation.PDAppearanceDictionary;
-import org.apache.pdfbox.pdmodel.interactive.annotation.PDAppearanceStream;
-import org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotationRubberStamp;
+import com.emudhra.shaded.pdfbox.Loader;
+import com.emudhra.shaded.pdfbox.cos.COSArray;
+import com.emudhra.shaded.pdfbox.cos.COSBase;
+import com.emudhra.shaded.pdfbox.cos.COSDictionary;
+import com.emudhra.shaded.pdfbox.cos.COSInteger;
+import com.emudhra.shaded.pdfbox.cos.COSName;
+import com.emudhra.shaded.pdfbox.pdmodel.PDDocument;
+import com.emudhra.shaded.pdfbox.pdmodel.PDPage;
+import com.emudhra.shaded.pdfbox.pdmodel.PDResources;
+import com.emudhra.shaded.pdfbox.pdmodel.common.PDRectangle;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.digitalsignature.ExternalSigningSupport;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.digitalsignature.PDSignature;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.digitalsignature.SignatureOptions;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.digitalsignature.visible.PDFTemplateCreator;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.digitalsignature.visible.PDVisibleSigBuilder;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.digitalsignature.visible.PDVisibleSignDesigner;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.form.PDAcroForm;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.form.PDField;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.form.PDSignatureField;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.annotation.PDAnnotation;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.annotation.PDAnnotationWidget;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.annotation.PDAppearanceDictionary;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.annotation.PDAppearanceStream;
+import com.emudhra.shaded.pdfbox.pdmodel.interactive.annotation.PDAnnotationRubberStamp;
 import com.emudhra.esign.eSign;
 import java.util.Date;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
-import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
-import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
-import org.apache.pdfbox.text.PDFTextStripper;
-import org.apache.pdfbox.text.TextPosition;
+import com.emudhra.shaded.pdfbox.pdmodel.PDPageContentStream;
+import com.emudhra.shaded.pdfbox.pdmodel.font.PDType1Font;
+import com.emudhra.shaded.pdfbox.pdmodel.font.Standard14Fonts;
+import com.emudhra.shaded.pdfbox.pdmodel.graphics.image.PDImageXObject;
+import com.emudhra.shaded.pdfbox.text.PDFTextStripper;
+import com.emudhra.shaded.pdfbox.text.TextPosition;
 
 import javax.imageio.ImageIO;
 import java.awt.Color;
@@ -393,7 +393,7 @@ public final class PdfEngine {
                             rect.getWidth(), rect.getHeight(), style));
                     stamp.setAppearance(apDict);
 
-                    List<org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotation> annots = page.getAnnotations();
+                    List<com.emudhra.shaded.pdfbox.pdmodel.interactive.annotation.PDAnnotation> annots = page.getAnnotations();
                     annots.add(stamp);
                     page.setAnnotations(annots);
                     page.getCOSObject().setNeedToBeUpdated(true);
@@ -436,7 +436,7 @@ public final class PdfEngine {
     private static PDPage pageOf(PDDocument doc, PDAnnotationWidget widget) throws IOException {
         if (widget.getPage() != null) return widget.getPage();
         for (PDPage p : doc.getPages()) {
-            for (org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotation a : p.getAnnotations()) {
+            for (com.emudhra.shaded.pdfbox.pdmodel.interactive.annotation.PDAnnotation a : p.getAnnotations()) {
                 if (a.getCOSObject().equals(widget.getCOSObject())) return p;
             }
         }
@@ -796,7 +796,7 @@ public final class PdfEngine {
         widget.setRectangle(new PDRectangle(rect.llx, rect.lly, w, h));
 
         PDAppearanceStream apStream = new PDAppearanceStream(doc);
-        apStream.setResources(new org.apache.pdfbox.pdmodel.PDResources());
+        apStream.setResources(new com.emudhra.shaded.pdfbox.pdmodel.PDResources());
         apStream.setBBox(new PDRectangle(w, h));
 
         try (PDPageContentStream cs = new PDPageContentStream(doc, apStream)) {
@@ -864,7 +864,7 @@ public final class PdfEngine {
 
         // --- Build the /AP /N appearance stream ---
         PDAppearanceStream apStream = new PDAppearanceStream(doc);
-        apStream.setResources(new org.apache.pdfbox.pdmodel.PDResources());
+        apStream.setResources(new com.emudhra.shaded.pdfbox.pdmodel.PDResources());
         apStream.setBBox(new PDRectangle(w, h));
 
         try (PDPageContentStream cs = new PDPageContentStream(doc, apStream)) {
@@ -972,7 +972,7 @@ public final class PdfEngine {
         }
 
         PDAppearanceStream apStream = new PDAppearanceStream(doc);
-        apStream.setResources(new org.apache.pdfbox.pdmodel.PDResources());
+        apStream.setResources(new com.emudhra.shaded.pdfbox.pdmodel.PDResources());
         apStream.setBBox(new PDRectangle(w, h));
 
         final float fs = fontSize;
@@ -1093,7 +1093,7 @@ public final class PdfEngine {
         final float ld = leading;
 
         PDAppearanceStream apStream = new PDAppearanceStream(doc);
-        apStream.setResources(new org.apache.pdfbox.pdmodel.PDResources());
+        apStream.setResources(new com.emudhra.shaded.pdfbox.pdmodel.PDResources());
         apStream.setBBox(new PDRectangle(w, h));
 
         try (PDPageContentStream cs = new PDPageContentStream(doc, apStream)) {
@@ -1437,35 +1437,35 @@ public final class PdfEngine {
      */
     private void setMDPPermission(PDDocument doc, PDSignature sig, int accessPermissions) {
         try {
-            org.apache.pdfbox.cos.COSDictionary transformParameters =
-                    new org.apache.pdfbox.cos.COSDictionary();
-            transformParameters.setItem(org.apache.pdfbox.cos.COSName.TYPE,
-                    org.apache.pdfbox.cos.COSName.getPDFName("TransformParams"));
-            transformParameters.setInt(org.apache.pdfbox.cos.COSName.P, accessPermissions);
-            transformParameters.setName(org.apache.pdfbox.cos.COSName.V, "1.2");
+            com.emudhra.shaded.pdfbox.cos.COSDictionary transformParameters =
+                    new com.emudhra.shaded.pdfbox.cos.COSDictionary();
+            transformParameters.setItem(com.emudhra.shaded.pdfbox.cos.COSName.TYPE,
+                    com.emudhra.shaded.pdfbox.cos.COSName.getPDFName("TransformParams"));
+            transformParameters.setInt(com.emudhra.shaded.pdfbox.cos.COSName.P, accessPermissions);
+            transformParameters.setName(com.emudhra.shaded.pdfbox.cos.COSName.V, "1.2");
             transformParameters.setBoolean(
-                    org.apache.pdfbox.cos.COSName.getPDFName("Document"), true);
+                    com.emudhra.shaded.pdfbox.cos.COSName.getPDFName("Document"), true);
 
-            org.apache.pdfbox.cos.COSDictionary referenceDict =
-                    new org.apache.pdfbox.cos.COSDictionary();
-            referenceDict.setItem(org.apache.pdfbox.cos.COSName.TYPE,
-                    org.apache.pdfbox.cos.COSName.getPDFName("SigRef"));
-            referenceDict.setItem(org.apache.pdfbox.cos.COSName.getPDFName("TransformMethod"),
-                    org.apache.pdfbox.cos.COSName.getPDFName("DocMDP"));
-            referenceDict.setItem(org.apache.pdfbox.cos.COSName.getPDFName("TransformParams"),
+            com.emudhra.shaded.pdfbox.cos.COSDictionary referenceDict =
+                    new com.emudhra.shaded.pdfbox.cos.COSDictionary();
+            referenceDict.setItem(com.emudhra.shaded.pdfbox.cos.COSName.TYPE,
+                    com.emudhra.shaded.pdfbox.cos.COSName.getPDFName("SigRef"));
+            referenceDict.setItem(com.emudhra.shaded.pdfbox.cos.COSName.getPDFName("TransformMethod"),
+                    com.emudhra.shaded.pdfbox.cos.COSName.getPDFName("DocMDP"));
+            referenceDict.setItem(com.emudhra.shaded.pdfbox.cos.COSName.getPDFName("TransformParams"),
                     transformParameters);
 
-            org.apache.pdfbox.cos.COSArray referenceArray =
-                    new org.apache.pdfbox.cos.COSArray();
+            com.emudhra.shaded.pdfbox.cos.COSArray referenceArray =
+                    new com.emudhra.shaded.pdfbox.cos.COSArray();
             referenceArray.add(referenceDict);
             sig.getCOSObject().setItem(
-                    org.apache.pdfbox.cos.COSName.getPDFName("Reference"), referenceArray);
+                    com.emudhra.shaded.pdfbox.cos.COSName.getPDFName("Reference"), referenceArray);
 
-            org.apache.pdfbox.cos.COSDictionary permsDict =
-                    new org.apache.pdfbox.cos.COSDictionary();
-            permsDict.setItem(org.apache.pdfbox.cos.COSName.getPDFName("DocMDP"), sig);
+            com.emudhra.shaded.pdfbox.cos.COSDictionary permsDict =
+                    new com.emudhra.shaded.pdfbox.cos.COSDictionary();
+            permsDict.setItem(com.emudhra.shaded.pdfbox.cos.COSName.getPDFName("DocMDP"), sig);
             doc.getDocumentCatalog().getCOSObject().setItem(
-                    org.apache.pdfbox.cos.COSName.PERMS, permsDict);
+                    com.emudhra.shaded.pdfbox.cos.COSName.PERMS, permsDict);
         } catch (Exception ignored) {}
     }
 
