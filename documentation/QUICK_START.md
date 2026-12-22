@@ -72,7 +72,7 @@ Use `prepareDocuments()` and `appendSignatures()` to decouple PDF processing fro
 ## Prerequisites
 
 - **Java 8** or higher
-- **eSignASPLibrary5_17.jar** (the SDK JAR from `dist/`)
+- **eSignASPLibrary5_18.jar** (the SDK JAR from `dist/`)
 - **All dependency JARs** from the `lib/` folder:
   - batik-all-1.17.jar
   - commons-io-2.14.0.jar
@@ -2125,6 +2125,6 @@ ant compile
 ant clean
 ```
 
-Output JAR: `dist/eSignASPLibrary5_17.jar`
+Output JAR: `dist/eSignASPLibrary5_18.jar`
 
 The compiled JAR and all dependency JARs in `lib/` must be on your classpath.

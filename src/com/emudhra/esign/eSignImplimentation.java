@@ -220,7 +220,7 @@ public final class eSignImplimentation {
                             // Validate page-level coordinates
                             if (input.getContentSearch() != null) {
                                 try {
-                                    input.pageLevelCoordinates(eSignUtility.validatePageLevelCordinate(input.getPageLevelCoordinates(), true, pdfEngine, decodePDF));
+                                    input.pageLevelCoordinates(eSignUtility.validatePageLevelCordinate(input.getPageLevelCoordinates(), true, pdfEngine, decodePDF, pdfPwd));
                                 } catch (Exception ex) {
                                     serviceReturnObj.setErrorCode("ESS-120");
                                     serviceReturnObj.setErrorMessage("Unable to find content");
@@ -231,7 +231,7 @@ public final class eSignImplimentation {
                                     String pageLevelCoordinates = input.getPageLevelCoordinates();
                                     if (Page.toString().equalsIgnoreCase("pagelevel")) {
                                         pageLevelCoordinates = reformatPagelevelCoordinates(pageLevelCoordinates, numPages);
-                                        input.pageLevelCoordinates(eSignUtility.validatePageLevelCordinate(pageLevelCoordinates, false, pdfEngine, decodePDF));
+                                        input.pageLevelCoordinates(eSignUtility.validatePageLevelCordinate(pageLevelCoordinates, false, pdfEngine, decodePDF, pdfPwd));
                                     }
                                 } catch (Exception ex) {
                                     serviceReturnObj.setErrorCode("ESS-120");
@@ -418,7 +418,8 @@ public final class eSignImplimentation {
                         }
 
                         ReturnDocument returnDocument = new ReturnDocument("", count, input.getDocInfo(), input.getDocURL(), hexHashDocument, preSignedPdf, eSign.InputType.PDF, input.isPatchSignatureAppearance())
-                                .withTextContentPosition(input.getTextContentPosition());
+                                .withTextContentPosition(input.getTextContentPosition())
+                                .withPdfPassword(input.getPdfPassword());
                         returnDocuments.add(returnDocument);
                         count++;
                     } catch (Exception e) {
@@ -864,7 +865,8 @@ public final class eSignImplimentation {
                                 // A supplied appearance drives the overlay on its own.
                                 if (appearance != null || returnDocument.isPatchSignatureAppearance()) {
                                     array = patchSignatureAppearance(array, userX509CertBase64,
-                                            returnDocument.getTextContentPosition(), appearance);
+                                            returnDocument.getTextContentPosition(), appearance,
+                                            returnDocument.getPdfPassword());
                                 }
                                 String pdfBase64 = org.emcastle.util.encoders.Base64.toBase64String(array);
                                 returnDocument.setSignedDocument(pdfBase64);
@@ -916,7 +918,7 @@ public final class eSignImplimentation {
      * so the signature stays valid. Returns the input unchanged on any failure.
      */
     private byte[] patchSignatureAppearance(byte[] signedPdfBytes, String userX509CertBase64,
-            eSign.Coordinates contentPosition, AadhaarSignatureAppearance appearance) {
+            eSign.Coordinates contentPosition, AadhaarSignatureAppearance appearance, String pdfPassword) {
         try {
             if (appearance == null && (userX509CertBase64 == null || userX509CertBase64.trim().isEmpty()))
                 return signedPdfBytes;
@@ -953,7 +955,7 @@ public final class eSignImplimentation {
                     appearance != null ? appearance.getFontSize() : 0f,
                     appearance != null ? appearance.getLeading() : 0f,
                     contentPosition);
-            return pdfEngine.addSignatureDetailsOverlay(signedPdfBytes, lines, style);
+            return pdfEngine.addSignatureDetailsOverlay(signedPdfBytes, lines, style, pdfPassword);
         } catch (Exception e) {
             LOGGER.log(java.util.logging.Level.WARNING, "Signature details overlay skipped", e);
             return signedPdfBytes;
@@ -1072,7 +1074,7 @@ public final class eSignImplimentation {
 
                             if (input.getContentSearch() != null) {
                                 try {
-                                    input.pageLevelCoordinates(eSignUtility.validatePageLevelCordinate(input.getPageLevelCoordinates(), true, pdfEngine, decodePDF));
+                                    input.pageLevelCoordinates(eSignUtility.validatePageLevelCordinate(input.getPageLevelCoordinates(), true, pdfEngine, decodePDF, pdfPwd));
                                 } catch (Exception ex) {
                                     serviceReturnObj.setErrorCode("ESS-120");
                                     serviceReturnObj.setErrorMessage("Unable to find content");
@@ -1083,7 +1085,7 @@ public final class eSignImplimentation {
                                     String pageLevelCoordinates = input.getPageLevelCoordinates();
                                     if (Page.toString().equalsIgnoreCase("pagelevel")) {
                                         pageLevelCoordinates = reformatPagelevelCoordinates(pageLevelCoordinates, numPages);
-                                        input.pageLevelCoordinates(eSignUtility.validatePageLevelCordinate(pageLevelCoordinates, false, pdfEngine, decodePDF));
+                                        input.pageLevelCoordinates(eSignUtility.validatePageLevelCordinate(pageLevelCoordinates, false, pdfEngine, decodePDF, pdfPwd));
                                     }
                                 } catch (Exception ex) {
                                     serviceReturnObj.setErrorCode("ESS-120");

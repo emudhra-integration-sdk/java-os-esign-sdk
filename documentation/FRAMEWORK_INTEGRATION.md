@@ -29,9 +29,9 @@ Add the SDK JAR and dependencies to your project. If using Maven with local JARs
 <dependency>
     <groupId>com.emudhra</groupId>
     <artifactId>eSignASPLibrary</artifactId>
-    <version>5.17</version>
+    <version>5.18</version>
     <scope>system</scope>
-    <systemPath>${project.basedir}/lib/eSignASPLibrary5_17.jar</systemPath>
+    <systemPath>${project.basedir}/lib/eSignASPLibrary5_18.jar</systemPath>
 </dependency>
 <!-- Add all JARs from lib/ similarly, or copy them to a shared lib folder -->
 ```

@@ -405,7 +405,7 @@ public final class eSignUtility {
         return convertDocumentToString(document, false);
     }
 
-    protected static String validatePageLevelCordinate(String pagelevelCoordinate, boolean isContentSearch, PdfEngine engine, byte[] pdfBytes) throws Exception {
+    protected static String validatePageLevelCordinate(String pagelevelCoordinate, boolean isContentSearch, PdfEngine engine, byte[] pdfBytes, String pdfPassword) throws Exception {
         String[] cords = pagelevelCoordinate.split(";");
         for (String cord : cords) {
             String[] signature = cord.split("-");
@@ -417,7 +417,7 @@ public final class eSignUtility {
             float y1 = Float.parseFloat(rect[1]);
             float x2 = Float.parseFloat(rect[2]);
             float y2 = Float.parseFloat(rect[3]);
-            PdfRect r = engine.getPageSize(pdfBytes, pageNumber);
+            PdfRect r = engine.getPageSize(pdfBytes, pageNumber, pdfPassword);
             if (isContentSearch) {
                 if (!(r.getWidth() >= x1 && r.getWidth() >= x2 && r.getHeight() >= y1 && r.getHeight() >= y2)) {
                     int x = pagelevelCoordinate.indexOf(cord) + cord.length() + 1;

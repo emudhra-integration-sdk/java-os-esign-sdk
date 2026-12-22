@@ -339,7 +339,13 @@ public final class PdfEngine {
      */
     public byte[] addSignatureDetailsOverlay(byte[] signedPdf, LineBuilder lineBuilder,
                                              OverlayStyle style) throws IOException {
-        try (PDDocument doc = Loader.loadPDF(signedPdf)) {
+        return addSignatureDetailsOverlay(signedPdf, lineBuilder, style, null);
+    }
+
+    /** As above, for a password-protected PDF (the password it was signed with). */
+    public byte[] addSignatureDetailsOverlay(byte[] signedPdf, LineBuilder lineBuilder,
+                                             OverlayStyle style, String password) throws IOException {
+        try (PDDocument doc = loadDoc(signedPdf, password)) {
             PDAcroForm acroForm = doc.getDocumentCatalog().getAcroForm(null);
             if (acroForm == null) return signedPdf;
 

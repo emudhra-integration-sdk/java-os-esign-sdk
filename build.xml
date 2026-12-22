@@ -6,7 +6,7 @@
     <property name="classes.dir" value="${build.dir}/classes"/>
     <property name="dist.dir"    value="dist"/>
     <property name="lib.dir"     value="lib"/>
-    <property name="jar.name"    value="eSignASPLibrary5_17.jar"/>
+    <property name="jar.name"    value="eSignASPLibrary5_18.jar"/>
 
     <!-- Classpath: all JARs in lib/ -->
     <path id="compile.classpath">
@@ -44,7 +44,7 @@
             <metainf dir="${basedir}/licenses" includes="THIRD-PARTY-LICENSES.txt"/>
             <manifest>
                 <attribute name="Implementation-Title"   value="eSign ASP Library"/>
-                <attribute name="Implementation-Version" value="5.17"/>
+                <attribute name="Implementation-Version" value="5.18"/>
                 <attribute name="Built-By"               value="eMudhra Limited"/>
             </manifest>
         </jar>

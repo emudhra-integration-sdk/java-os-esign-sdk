@@ -53,6 +53,17 @@ public final class ReturnDocument {
         return textContentPosition;
     }
 
+    // Password of an encrypted source PDF, kept so getSigedDocument can open the
+    // signed PDF to add the signer-details stamp. Stored AES-encrypted in the temp file.
+    private String pdfPassword;
+    ReturnDocument withPdfPassword(String password) {
+        this.pdfPassword = password;
+        return this;
+    }
+    String getPdfPassword() {
+        return pdfPassword;
+    }
+
     /** Same flag as {@link #isPatchSignatureAppearance()} (alternate name). */
     public boolean isShowAadhaarOnSignature() {
         return patchSignatureAppearance;
@@ -60,7 +71,7 @@ public final class ReturnDocument {
 
     protected String getReturnDocumentObjBase64() throws UnsupportedEncodingException {
         String returnDocument = Integer.toString(docId) + "|" + docInfo + "|" + docURL + "|" + documentHash + "|" + preSignedDocument + "|" + (patchSignatureAppearance ? "1" : "0")
-                + "|" + textContentPosition.name();
+                + "|" + textContentPosition.name() + "|" + encryptPassword(pdfPassword);
         return org.emcastle.util.encoders.Base64.toBase64String(returnDocument.getBytes(StandardCharsets.UTF_8));
     }
 
@@ -80,6 +91,9 @@ public final class ReturnDocument {
                     this.textContentPosition = eSign.Coordinates.valueOf(returnDocumentValues[6]);
                 } catch (IllegalArgumentException ignored) { }
             }
+            if (returnDocumentValues.length >= 8 && !returnDocumentValues[7].isEmpty()) {
+                this.pdfPassword = EncryptionHelper.getDencryptedData(returnDocumentValues[7]);
+            }
             int documentId = 0;
             if (eSignUtility.tryParseInt(returnDocumentValues[0])) {
                 documentId = Integer.parseInt(returnDocumentValues[0]);
@@ -95,6 +109,16 @@ public final class ReturnDocument {
             this.docId = 0;
             this.preSignedDocument = returnDocumentBase64;
             this.errorMessage = "Unable to create Return Document - " + e.getMessage();
+        }
+    }
+
+    private static String encryptPassword(String password) {
+        if (password == null || password.isEmpty()) return "";
+        try {
+            String enc = EncryptionHelper.getEncryptedData(password);
+            return enc != null ? enc : "";
+        } catch (Exception e) {
+            return "";
         }
     }
 
